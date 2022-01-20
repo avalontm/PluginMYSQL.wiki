@@ -43,5 +43,10 @@ if (isCreate)
 
 **QUERY**
 ```
-   return MYSQL.Query<Cuenta>($"SELECT * FROM `{table}` WHERE id='{id}'").FirstOrDefault();
+   return MYSQL.Query<Cuenta>($"SELECT * FROM `{table}` WHERE id='{id}'").FirstOrDefault(); //return List
+```
+
+**ExecuteScalar**
+```
+ return int.Parse( MYSQL.ExecuteScalar($"SELECT COUNT(*) FROM `cuentas`")); //return int
 ```
