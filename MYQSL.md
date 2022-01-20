@@ -1,0 +1,47 @@
+**# MYSQL Methods**
+
+**start connection to mysql**
+```
+    MYSQL.Init("127.0.0.1", 3306, "root", "", "demo_core"); //host, port, user, password, database_name
+```
+
+**connection status with mysql**
+```
+ bool mysql_status = MYSQL.CheckStatus();
+```
+
+**if the database exists**
+```
+ bool isCreate = MYSQL.CreateDataBase();
+```
+
+
+**if the database exists we can create tables**
+```
+if (isCreate)
+            {
+                //Creamos las tablas
+                MYSQL.CreateTable<Cuenta>();
+
+                //Si no hay tablas la creamos
+                if (MYSQL.Table<Cuenta>().Count == 0)
+                {
+                    Cuenta cuenta = new Cuenta();
+                    cuenta.date_created = DateTime.Now;
+                    cuenta.date_updated = DateTime.Now;
+                    cuenta.account = "admin";
+                    cuenta.password = "admin";
+                    cuenta.name = "avalontm";
+
+                    if (cuenta.Insert())
+                    {
+                        LOG.WriteLine($"[Table] the 'account' table has been created.");
+                    }
+                }
+            }
+```
+
+**QUERY**
+```
+   return MYSQL.Query<Cuenta>($"SELECT * FROM `{table}` WHERE id='{id}'").FirstOrDefault();
+```
