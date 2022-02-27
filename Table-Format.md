@@ -17,6 +17,7 @@
 
         [FieldOmite] //not insert (only read)
         public string rolname { set; get; }
+
         [FieldOmite] //not insert (only read)
         public int count { set; get; }
         
