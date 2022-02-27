@@ -4,13 +4,24 @@
 [TableName("cuentas")] //we can change the name of the table (optional)
     public class Cuenta : TableBase
     {
+       [TableName("cuenta")] //opcional
+    public class Cuenta : TableBase
+    {
         [PrimaryKey]
         public int id { set; get; }
         public DateTime date_created { set; get; }
         public DateTime date_updated { set; get; }
+        public int rol_id { set; get; }
         public string account { set; get; }
         public string password { set; get; }
+
+        [FieldOmite]
         public string name { set; get; }
+
+        [FieldOmite]
+        public string rolname { set; get; }
+        [FieldOmite]
+        public int count { set; get; }
         
         
         //CUSTOM METHODS FOR THIS TABLE
