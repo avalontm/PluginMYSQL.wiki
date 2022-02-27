@@ -1,10 +1,7 @@
 **# example of a table**
 
 ```
-[TableName("cuentas")] //we can change the name of the table (optional)
-    public class Cuenta : TableBase
-    {
-       [TableName("cuenta")] //opcional
+[TableName("cuenta")] //opcional
     public class Cuenta : TableBase
     {
         [PrimaryKey]
@@ -22,7 +19,6 @@
         public string rolname { set; get; }
         [FieldOmite]
         public int count { set; get; }
-        
         
         //CUSTOM METHODS FOR THIS TABLE
         
