@@ -12,12 +12,12 @@
         public string account { set; get; }
         public string password { set; get; }
 
-        [FieldOmite]
+        [FieldOmite] //not insert (only read)
         public string name { set; get; }
 
-        [FieldOmite]
+        [FieldOmite] //not insert (only read)
         public string rolname { set; get; }
-        [FieldOmite]
+        [FieldOmite] //not insert (only read)
         public int count { set; get; }
         
         //CUSTOM METHODS FOR THIS TABLE
